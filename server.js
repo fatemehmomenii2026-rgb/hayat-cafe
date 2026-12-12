@@ -11,7 +11,9 @@ if(!getS('pw')){const p=process.env.ADMIN_PASSWORD||crypto.randomBytes(9).toStri
  if(!process.env.ADMIN_PASSWORD)console.log('\n*** رمز اولیه مدیر (فقط یک‌بار نمایش داده می‌شود): '+p+' ***\n');}
 const app=express();app.set('trust proxy',1);app.use(express.json({limit:'200kb'}));
 app.use((q,r,n)=>{r.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same-origin'});n()});
-app.use(express.static(path.join(__dirname,'public')));
+const fs=require('fs'),PUB=fs.existsSync(path.join(__dirname,'public','index.html'))?path.join(__dirname,'public'):__dirname;
+app.get('/',(q,r)=>r.sendFile(path.join(PUB,'index.html')));
+app.get('/img/:f',(q,r)=>{if(!/^(b[1-4]\.jpg|logo\.png)$/.test(q.params.f))return r.sendStatus(404);const a=path.join(PUB,'img',q.params.f);r.sendFile(fs.existsSync(a)?a:path.join(PUB,q.params.f))});
 const cookie=q=>Object.fromEntries((q.headers.cookie||'').split(';').map(s=>s.trim().split('=')).filter(a=>a[0]));
 const auth=(q,r,n)=>{const t=cookie(q).hs;const s=t&&db.prepare('SELECT exp FROM sessions WHERE t=?').get(t);
  if(s&&s.exp>Date.now())return n();r.status(401).json({error:'auth'})};
