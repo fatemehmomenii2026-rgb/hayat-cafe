@@ -48,9 +48,10 @@ addEventListener('hashchange',route);route();
 function invite(){$('#app').innerHTML=`<div class="card invite"><div class="biglogo"></div><div class="onyx"></div>
 <div class="slogan">حیات، لحظه‌ای برای زیستن</div><div class="gl"></div>
 <div dir="ltr" class="en">HAYAT | Friends &amp; Family Preview</div>
-<h2>حیات از نظر شما</h2><h3 class="sub">یک هفته با حیات</h3>
-<p>شما از نخستین مهمانان کافه‌رستوران حیات هستید؛ تجربه، نگاه و پیشنهاد شما به ما کمک می‌کند تا حیات را بهتر بسازیم.</p>
-<p>از اینکه در روزهای نخست شکل‌گیری تجربه کافه‌رستوران حیات همراه ما هستید، سپاسگزاریم.</p>
+<h2>یک هفته، یک تجربه، یک نگاه</h2>
+<p>شما از نخستین مهمانانی هستید که فرصت تجربه حیات را پیدا کرده‌اید.</p>
+<p>نگاه، تجربه و پیشنهادهای شما برای ما ارزشمند است؛ چراکه باور داریم ساختن تجربه‌ای ماندگار، با شناخت دقیق‌تر انتظارات کسانی آغاز می‌شود که میزبان حضورشان هستیم.</p>
+<p>از اینکه در روزهای نخست شکل‌گیری حیات همراه ما هستید، صمیمانه سپاسگزاریم.</p>
 <div class="gl"></div><button class="btn" onclick="location.hash='#/welcome'">ورود به ارزیابی</button></div>`}
 function welcome(){$('#app').innerHTML=`<div class="card"><div style="background:#fffdf7;border:1px solid #d8c999;border-radius:12px;padding:14px;line-height:2.1"><b>راهنمای ارزیابی:</b><br>در هر ردیف یک گزینه را علامت بزنید. ۱ به معنی ضعیف و ۵ به معنی عالی است. اگر موردی را تجربه نکردید، گزینه «قابل ارزیابی نبود» را انتخاب کنید. در صورت انتخاب امتیاز ۱ یا ۲، لطفاً دلیل آن را در بخش توضیحات همان قسمت بنویسید.</div>
 <label>نام و نام خانوادگی *</label><input id="nm" value="${E(F.name)}"><label>شماره تماس (اختیاری)</label><input id="ph" inputmode="tel" value="${E(F.phone)}">
