@@ -43,7 +43,7 @@ const BG=['b1','b2','b3','b4'];let CFG,F=JSON.parse(localStorage.getItem('hdraft
 const save=()=>localStorage.setItem('hdraft',JSON.stringify(F));
 async function route(){const h=location.hash.replace('#/','')||'';if(!CFG)CFG=await api('public');
  document.body.style.setProperty('--bg',`url(img/${BG[Math.abs(h.length+(h==='form'?F.step:0))%4]}.jpg)`);
- const nm=h.split('/')[0];if((CFG.done||(CFG.once&&localStorage.getItem('hdone')))&&(nm==='welcome'||nm==='form'))return already();({'':invite,welcome,form,thanks,admin})[nm]?.();window.scrollTo(0,0)}
+ const nm=h.split('/')[0];$('header').classList.toggle('hide',nm==='');if((CFG.done||(CFG.once&&localStorage.getItem('hdone')))&&(nm==='welcome'||nm==='form'))return already();({'':invite,welcome,form,thanks,admin})[nm]?.();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 function invite(){$('#app').innerHTML=`<div class="card invite"><div class="biglogo"></div><div class="onyx"></div>
 <div class="slogan">حیات، لحظه‌ای برای زیستن</div><div class="gl"></div>
