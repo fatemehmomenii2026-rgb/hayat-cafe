@@ -1,5 +1,5 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تجربه حیات، از نگاه شما</title>
+<title>حیات از نظر شما</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b1a33;--navy2:#13294f;--gold:#c9a24b;--gold2:#ecd58d;--cream:#f6efe1;--wood:#7a4a21;--ink:#1b2438}
@@ -37,11 +37,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=n=>String(n??'—').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const api=async(u,o={})=>{const r=await fetch('/api/'+u,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...o,body:o.body&&JSON.stringify(o.body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'err'),{status:r.status,data:j});return j};
-const BG=['b1','b2','b3','b4'];let CFG,F=JSON.parse(localStorage.getItem('hdraft')||'null')||{name:'',phone:'',scores:{},notes:{},finals:{},step:0};
+const BG=['b1','b2','b3','b4'];let CFG,F=JSON.parse(localStorage.getItem('hdraft')||'null')||{name:'',phone:'',visit:'',scores:{},notes:{},finals:{},step:0};
 const save=()=>localStorage.setItem('hdraft',JSON.stringify(F));
 async function route(){const h=location.hash.replace('#/','')||'';if(!CFG)CFG=await api('public');
  document.body.style.setProperty('--bg',`url(img/${BG[Math.abs(h.length+(h==='form'?F.step:0))%4]}.jpg)`);
- ({'':invite,welcome,form,thanks,admin})[h.split('/')[0]]?.();window.scrollTo(0,0)}
+ const nm=h.split('/')[0];if((CFG.done||(CFG.once&&localStorage.getItem('hdone')))&&(nm==='welcome'||nm==='form'))return already();({'':invite,welcome,form,thanks,admin})[nm]?.();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 function invite(){$('#app').innerHTML=`<div class="card invite"><img src="img/logo.png" alt=""><div class="onyx"></div>
 <div class="nast slogan">حیات، لحظه‌ای برای ماندن</div><div class="gl"></div>
@@ -49,26 +49,29 @@ function invite(){$('#app').innerHTML=`<div class="card invite"><img src="img/lo
 <p>به رسم میزبانی و با شوق گشودن درهای تازه‌ای از آرامش و ذوق، شما را به نخستین روزهای «حیات» دعوت می‌کنیم.</p>
 <p>لطفاً در آیین آزمون بازگشایی کافه‌رستوران حیات، در تاریخ <span class="dt">${E(CFG.date)||'........'}</span> و ساعت <span class="dt">${E(CFG.time)||'......'}</span>، ما را همراهی فرمایید و با دیدگاه‌ها، نقدها و پیشنهادهای ارزشمند خود، ما را در رسیدن به بازگشایی شایسته‌تر و ماندگارتر یاری کنید.</p>
 <div class="gl"></div><div class="nast sig">با احترام،<br>هلدینگ حیات</div><br><button class="btn" onclick="location.hash='#/welcome'">ورود به ارزیابی</button></div>`}
-function welcome(){$('#app').innerHTML=`<div class="card"><h1>خوش آمدید</h1><div class="onyx"></div>
-<p style="line-height:2">ارزیابی شامل ${P(CFG.schema.sections.length)} بخش کوتاه و چند پرسش پایانی است و حدود ${P(8)} دقیقه زمان می‌برد. برای هر معیار امتیاز ۱ (ضعیف) تا ۵ (عالی) بدهید؛ اگر چیزی را تجربه نکردید «قابل ارزیابی نبود» را بزنید. پاسخ‌های شما پیش‌نویس می‌شود و با بستن صفحه از بین نمی‌رود.</p>
+function welcome(){$('#app').innerHTML=`<div class="card"><div style="text-align:center;color:#a07a20;font-size:13px" dir="ltr">HAYAT | Friends &amp; Family Preview</div><h1 style="text-align:center">حیات از نظر شما</h1><h3 class="nast" style="text-align:center">یک هفته با حیات</h3><div class="onyx"></div>
+<p style="line-height:2.1">شما از نخستین مهمانان کافه‌رستوران حیات هستید؛ تجربه، نگاه و پیشنهاد شما به ما کمک می‌کند تا حیات را بهتر بسازیم.</p><p style="line-height:2.1">از اینکه در روزهای نخست شکل‌گیری تجربه کافه‌رستوران حیات همراه ما هستید، سپاسگزاریم.</p>
 <label>نام و نام خانوادگی *</label><input id="nm" value="${E(F.name)}"><label>شماره تماس (اختیاری)</label><input id="ph" inputmode="tel" value="${E(F.phone)}">
+<div style="background:#fffdf7;border:1px solid #d8c999;border-radius:12px;padding:14px;margin-top:16px;line-height:2"><b>راهنمای ارزیابی</b><br>در هر ردیف یک گزینه را علامت بزنید. ۱ به معنی ضعیف و ۵ به معنی عالی است. اگر موردی را تجربه نکردید، گزینه «قابل ارزیابی نبود» را انتخاب کنید. در صورت انتخاب امتیاز ۱ یا ۲، لطفاً دلیل آن را در بخش توضیحات همان قسمت بنویسید.</div>
 <div class="err" id="er"></div><div class="row"><button class="btn sec" onclick="location.hash='#/'">بازگشت</button><button class="btn" onclick="go()">شروع ارزیابی</button></div></div>`;
- window.go=()=>{F.name=$('#nm').value.trim();F.phone=$('#ph').value.trim();if(!F.name)return $('#er').textContent='لطفاً نام خود را وارد کنید.';save();location.hash='#/form'}}
-function form(){if(!F.name)return location.hash='#/welcome';const S=CFG.schema.sections,n=S.length,T=n+2,st=F.step;
+  window.go=()=>{F.name=$('#nm').value.trim();F.phone=$('#ph').value.trim();if(!F.name)return $('#er').textContent='لطفاً نام خود را وارد کنید.';F.step=0;save();location.hash='#/form'}}
+function form(){if(!F.name)return location.hash='#/welcome';const S=CFG.schema.sections,n=S.length,T=n+1,st=F.step;
  const pr=`<div>مرحله ${P(st+1)} از ${P(T)}</div><div class="prog"><i style="width:${(st+1)/T*100}%"></i></div>`;let b='';
- if(st<n){const s=S[st];b=`<h1>${P(st+1)}. ${s.t}</h1><div class="onyx"></div>`+s.items.map((t,j)=>{const k=`s${st}_${j}`,v=F.scores[k];
-  return `<div class="crit"><div>${t}</div><div class="rate">${[1,2,3,4,5].map(x=>`<button class="${v===x?'on':''}" onclick="sc('${k}',${x})">${P(x)}</button>`).join('')}<button class="na ${v===null?'on':''}" onclick="sc('${k}',null)">قابل ارزیابی نبود</button></div></div>`}).join('')
-  +(Object.entries(F.scores).some(([k,v])=>k.startsWith(`s${st}_`)&&v<=2&&v!==null)?`<div class="hint">لطفاً دلیل امتیاز پایین را در کادر زیر بنویسید تا بتوانیم دقیق اصلاح کنیم.</div>`:'')
-  +`<label>توضیحات این بخش (اختیاری)</label><textarea oninput="F.notes.n${st}=this.value;save()">${E(F.notes['n'+st])}</textarea>`}
- else if(st===n){b=`<h1>نظرات نهایی</h1><div class="onyx"></div>`+CFG.schema.finals.map((f,i)=>`<label>${P(i+1)}. ${f.q}</label>`+(f.o?`<div class="rate">${f.o.map(o=>`<button class="na ${F.finals['f'+i]===o?'on':''}" onclick="F.finals.f${i}='${o}';save();form()">${o}</button>`).join('')}</div>`:`<textarea oninput="F.finals.f${i}=this.value;save()">${E(F.finals['f'+i])}</textarea>`)).join('')}
- else{const miss=S.flatMap((s,i)=>s.items.map((t,j)=>[i,j,t])).filter(([i,j])=>F.scores[`s${i}_${j}`]===undefined);
-  b=`<h1>بررسی نهایی</h1><div class="onyx"></div><p>نام: ${E(F.name)}</p>`+S.map((s,i)=>{const v=s.items.map((_,j)=>F.scores[`s${i}_${j}`]).filter(x=>typeof x==='number');return `<div class="bar"><span>${s.t}</span><div><i style="width:${v.length?v.reduce((a,c)=>a+c,0)/v.length*20:0}%"></i></div><span>${v.length?P((v.reduce((a,c)=>a+c,0)/v.length).toFixed(1)):'—'}</span></div>`}).join('')
+ if(st<n){const s=S[st];b=`<h1>${P(st+1)}. ${s.t}</h1><div class="onyx"></div>`;
+  if(s.open)b+=s.items.map((t,j)=>`<label>${t}</label><textarea oninput="F.finals.f${st}_${j}=this.value;save()">${E(F.finals['f'+st+'_'+j])}</textarea>`).join('');
+  else b+=s.items.map((t,j)=>{const k=`s${st}_${j}`,v=F.scores[k];
+   return `<div class="crit"><div>${t}</div><div class="rate">${[1,2,3,4,5].map(x=>`<button class="${v===x?'on':''}" onclick="sc('${k}',${x})">${P(x)}</button>`).join('')}<button class="na ${v===null?'on':''}" onclick="sc('${k}',null)">قابل ارزیابی نبود</button></div></div>`}).join('')
+   +(Object.entries(F.scores).some(([k,v])=>k.startsWith(`s${st}_`)&&v<=2&&v!==null)?`<div class="hint">لطفاً دلیل امتیاز پایین را در کادر توضیحات بنویسید تا بتوانیم دقیق اصلاح کنیم.</div>`:'')
+   +`<label>توضیحات</label><textarea oninput="F.notes.n${st}=this.value;save()">${E(F.notes['n'+st])}</textarea>`}
+ else{const miss=S.flatMap((s,i)=>s.open?[]:s.items.map((t,j)=>[i,j])).filter(([i,j])=>F.scores[`s${i}_${j}`]===undefined);
+  b=`<h1>بررسی نهایی</h1><div class="onyx"></div><p>نام: ${E(F.name)}</p>`+S.map((s,i)=>{if(s.open)return `<div class="bar"><span>${s.t}</span><span>${P(s.items.filter((_,j)=>(F.finals[`f${i}_${j}`]||'').trim()).length)} از ${P(s.items.length)} پاسخ</span></div>`;const v=s.items.map((_,j)=>F.scores[`s${i}_${j}`]).filter(x=>typeof x==='number');return `<div class="bar"><span>${s.t}</span><div><i style="width:${v.length?v.reduce((a,c)=>a+c,0)/v.length*20:0}%"></i></div><span>${v.length?P((v.reduce((a,c)=>a+c,0)/v.length).toFixed(1)):'—'}</span></div>`}).join('')
   +(miss.length?`<div class="hint">${P(miss.length)} معیار هنوز پاسخ داده نشده است. می‌توانید برگردید و کامل کنید.</div>`:'')+`<div class="err" id="er"></div>`}
  $('#app').innerHTML=`<div class="card">${pr}${b}<div class="row"><button class="btn sec" onclick="step(-1)">${st?'قبلی':'بازگشت'}</button>${st<T-1?`<button class="btn" onclick="step(1)">بعدی</button>`:`<button class="btn" onclick="sub()">ثبت نهایی</button>`}</div></div>`;
  window.sc=(k,v)=>{F.scores[k]=v;save();const y=scrollY;form();scrollTo(0,y)};
  window.step=d=>{if(F.step+d<0)return location.hash='#/welcome';F.step+=d;save();form();document.body.style.setProperty('--bg',`url(img/${BG[F.step%4]}.jpg)`);scrollTo(0,0)};
- window.sub=async()=>{try{await api('submit',{method:'POST',body:{name:F.name,phone:F.phone,scores:F.scores,notes:F.notes,finals:F.finals}});localStorage.removeItem('hdraft');F={name:'',phone:'',scores:{},notes:{},finals:{},step:0};location.hash='#/thanks'}catch(e){$('#er').textContent='ثبت انجام نشد؛ اتصال را بررسی و دوباره تلاش کنید.'}}}
-function thanks(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">سپاس از شما</h2><p>پاسخ شما با موفقیت ثبت شد. دیدگاه‌های شما سنگ‌بنای «حیات» ماندگارتر است. منتظر دیدار دوباره‌ی شما هستیم.</p><div class="nast sig">هلدینگ حیات</div></div>`}
+ window.sub=async()=>{try{await api('submit',{method:'POST',body:{name:F.name,phone:F.phone,scores:F.scores,notes:F.notes,finals:F.finals}});localStorage.removeItem('hdraft');if(CFG.once)localStorage.setItem('hdone','1');F={name:'',phone:'',visit:'',scores:{},notes:{},finals:{},step:0};location.hash='#/thanks'}catch(e){if(e.status===409){localStorage.setItem('hdone','1');return already()}$('#er').textContent='ثبت انجام نشد؛ اتصال را بررسی و دوباره تلاش کنید.'}}}
+function already(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">پاسخ شما قبلاً ثبت شده است</h2><p>این ارزیابی از هر گوشی فقط یک‌بار قابل ثبت است. از همراهی شما سپاسگزاریم.</p></div>`}
+function thanks(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">از وقت و همراهی شما سپاسگزاریم.</h2><p>نگاه شما برای ما فراتر از یک ارزیابی است؛ فرصتی ارزشمند برای شناخت بهتر انتظارات مهمانان و ساختن تجربه‌ای ماندگارتر.</p><div class="gl"></div><div dir="ltr" style="color:#a07a20;font-size:13px">HAYAT | A Place to Feel Alive</div></div>`}
 /* ---------- admin ---------- */
 let D,TAB='dash';
 async function admin(){try{await api('admin/me')}catch{return login()}D=await api('admin/data');panel()}
@@ -88,10 +91,10 @@ function resp(){$('#tb').innerHTML=`<div class="row noprint" style="margin:0 0 1
 function ra(r){const v=Object.values(r.scores).filter(x=>typeof x==='number');return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2):null}
 window.rl=()=>{const q=($('#q').value||'').toLowerCase(),f=$('#f').value;const R=D.responses.filter(r=>(!q||(r.name+r.phone+Object.values(r.notes).join()+Object.values(r.finals).join()).toLowerCase().includes(q))&&(!f||(f==='low'?Object.values(r.scores).some(v=>v!==null&&v<=2):r.fu_status===f)));
  $('#t').innerHTML=`<tr><th>#</th><th>نام</th><th>تاریخ</th><th>میانگین</th><th>پیگیری</th><th></th></tr>`+R.map(r=>`<tr><td>${P(r.id)}</td><td>${E(r.name)}</td><td>${new Date(r.created).toLocaleDateString('fa-IR')}</td><td>${P(ra(r))}</td><td><span class="badge">${st[r.fu_status]}</span></td><td><button class="btn sm" onclick="detail(${r.id})">مشاهده</button></td></tr>`).join('')||'<tr><td colspan=6>پاسخی یافت نشد.</td></tr>'};
+const dsec=r=>CFG.schema.sections.map((s,i)=>`<h3 style="margin-top:14px">${s.t}</h3>`+(s.open?s.items.map((t,j)=>`<p><b>${t}</b><br>${E(r.finals['f'+i+'_'+j])||'—'}</p>`).join(''):s.items.map((t,j)=>{const v=r.scores[`s${i}_${j}`];return `<div class="bar"><span>${t}</span><span><b>${v===null?'ن.ا.':v===undefined?'—':P(v)}</b></span></div>`}).join('')+(r.notes['n'+i]?`<div class="badge" style="display:block;border-radius:8px;padding:8px">${E(r.notes['n'+i])}</div>`:''))).join('');
 window.detail=id=>{const r=D.responses.find(x=>x.id===id);$('#md').innerHTML=`<div class="modal"><div class="card"><div class="noprint row" style="margin:0 0 10px"><button class="btn sm sec" onclick="$('#md').innerHTML=''">بستن</button><div><button class="btn sm" onclick="print()">چاپ</button> <button class="btn sm red" onclick="del(${id})">حذف</button></div></div>
 <h1>${E(r.name)}</h1><div>${E(r.phone)} — ${new Date(r.created).toLocaleString('fa-IR')} — میانگین ${P(ra(r))}</div>
-${CFG.schema.sections.map((s,i)=>`<h3 style="margin-top:14px">${s.t}</h3>`+s.items.map((t,j)=>{const v=r.scores[`s${i}_${j}`];return `<div class="bar"><span>${t}</span><span><b>${v===null?'ن.ا.':P(v)}</b></span></div>`}).join('')+(r.notes['n'+i]?`<div class="badge" style="display:block;border-radius:8px;padding:8px">${E(r.notes['n'+i])}</div>`:'')).join('')}
-<h3 style="margin-top:14px">نظرات نهایی</h3>${CFG.schema.finals.map((f,i)=>`<p><b>${f.q}</b><br>${E(r.finals['f'+i])||'—'}</p>`).join('')}
+${dsec(r)}
 <div class="noprint"><label>وضعیت پیگیری</label><select id="fs">${Object.entries(st).map(([k,v])=>`<option value="${k}" ${r.fu_status===k?'selected':''}>${v}</option>`).join('')}</select><label>یادداشت اقدام اصلاحی</label><textarea id="fn">${E(r.fu_note)}</textarea><br><br><button class="btn" onclick="fu(${id})">ذخیره</button></div></div></div>`};
 window.fu=async id=>{await api('admin/response/'+id,{method:'PATCH',body:{fu_status:$('#fs').value,fu_note:$('#fn').value}});D=await api('admin/data');$('#md').innerHTML='';panel()};
 window.del=async id=>{if(!confirm('این پاسخ برای همیشه حذف شود؟'))return;await api('admin/response/'+id,{method:'DELETE'});D=await api('admin/data');$('#md').innerHTML='';panel()};
