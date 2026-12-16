@@ -32,7 +32,7 @@ h1,h3{margin:0 0 8px;color:var(--navy2);font-family:Lalezar,Amiri,serif;font-wei
 .bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar span:first-child{flex:0 0 42%}.bar div{flex:1;background:#e4d8bd;border-radius:6px;height:14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),#5aa7ff)}.bar i.lo{background:#c0504d}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e0d3b3;text-align:right}.tw{overflow-x:auto}
 .badge{padding:2px 10px;border-radius:12px;background:#e4d8bd;font-size:12px}.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:9}.modal .card{max-width:720px;width:100%}
-.hide{display:none!important}.err{color:#b33;margin:8px 0}
+.tel{text-align:center;color:#a07a20;font-size:16px;letter-spacing:2px;margin-top:10px}.hide{display:none!important}.err{color:#b33;margin:8px 0}
 @media print{body{background:#fff!important;color:#000}body:before,header,.tabs,.btn,.noprint{display:none!important}.card{box-shadow:none;background:#fff}.modal{position:static;background:none;padding:0}}
 </style></head><body><header><img src="img/logo.png" alt="Hayat Cafe"></header><main id="app"></main><div id="ver" dir="ltr" style="text-align:center;opacity:.45;font-size:11px;padding:0 0 14px;color:#fff">v5</div>
 <script>
@@ -52,7 +52,7 @@ function invite(){$('#app').innerHTML=`<div class="card invite"><div class="bigl
 <p>شما از نخستین مهمانانی هستید که فرصت تجربه حیات را پیدا کرده‌اید.</p>
 <p>نگاه، تجربه و پیشنهادهای شما برای ما ارزشمند است؛ چراکه باور داریم ساختن تجربه‌ای ماندگار، با شناخت دقیق‌تر انتظارات کسانی آغاز می‌شود که میزبان حضورشان هستیم.</p>
 <p>از اینکه در روزهای نخست شکل‌گیری حیات همراه ما هستید، صمیمانه سپاسگزاریم.</p>
-<div class="gl"></div><button class="btn" onclick="location.hash='#/welcome'">ورود به ارزیابی</button></div>`}
+<div class="gl"></div><button class="btn" onclick="location.hash='#/welcome'">ورود به ارزیابی</button><div class="gl"></div><div dir="ltr" class="tel">071-3580</div></div>`}
 function welcome(){$('#app').innerHTML=`<div class="card"><div style="background:#fffdf7;border:1px solid #d8c999;border-radius:12px;padding:14px;line-height:2.1"><b>راهنمای ارزیابی:</b><br>در هر ردیف یک گزینه را علامت بزنید. ۱ به معنی ضعیف و ۵ به معنی عالی است. اگر موردی را تجربه نکردید، گزینه «قابل ارزیابی نبود» را انتخاب کنید. در صورت انتخاب امتیاز ۱ یا ۲، لطفاً دلیل آن را در بخش توضیحات همان قسمت بنویسید.</div>
 <label>نام و نام خانوادگی *</label><input id="nm" value="${E(F.name)}"><label>شماره تماس (اختیاری)</label><input id="ph" inputmode="tel" value="${E(F.phone)}">
 <div class="err" id="er"></div><div class="row"><button class="btn sec" onclick="location.hash='#/'">بازگشت</button><button class="btn" onclick="go()">شروع ارزیابی</button></div></div>`;
@@ -73,7 +73,7 @@ function form(){if(!F.name)return location.hash='#/welcome';const S=CFG.schema.s
  window.step=d=>{if(F.step+d<0)return location.hash='#/welcome';F.step+=d;save();form();document.body.style.setProperty('--bg',`url(img/${BG[F.step%4]}.jpg)`);scrollTo(0,0)};
  window.sub=async()=>{try{await api('submit',{method:'POST',body:{name:F.name,phone:F.phone,scores:F.scores,notes:F.notes,finals:F.finals}});localStorage.removeItem('hdraft');if(CFG.once)localStorage.setItem('hdone','1');F={name:'',phone:'',visit:'',scores:{},notes:{},finals:{},step:0};location.hash='#/thanks'}catch(e){if(e.status===409){localStorage.setItem('hdone','1');return already()}$('#er').textContent='ثبت انجام نشد؛ اتصال را بررسی و دوباره تلاش کنید.'}}}
 function already(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">پاسخ شما قبلاً ثبت شده است</h2><p>این ارزیابی از هر گوشی فقط یک‌بار قابل ثبت است. از همراهی شما سپاسگزاریم.</p></div>`}
-function thanks(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">از وقت و همراهی شما سپاسگزاریم.</h2><p>نگاه شما برای ما فراتر از یک ارزیابی است؛ فرصتی ارزشمند برای شناخت بهتر انتظارات مهمانان و ساختن تجربه‌ای ماندگارتر.</p><div class="gl"></div><div dir="ltr" style="color:#a07a20;font-size:13px">HAYAT | A Place to Feel Alive</div></div>`}
+function thanks(){$('#app').innerHTML=`<div class="card invite"><div class="onyx"></div><h2 class="nast">از وقت و همراهی شما سپاسگزاریم.</h2><p>نگاه شما برای ما فراتر از یک ارزیابی است؛ فرصتی ارزشمند برای شناخت بهتر انتظارات مهمانان و ساختن تجربه‌ای ماندگارتر.</p><div class="gl"></div><div dir="ltr" style="color:#a07a20;font-size:13px">HAYAT | A Place to Feel Alive</div><div class="gl"></div><div dir="ltr" class="tel">071-3580</div></div>`}
 /* ---------- admin ---------- */
 let D,TAB='dash';
 async function admin(){try{await api('admin/me')}catch{return login()}D=await api('admin/data');panel()}
